@@ -14,6 +14,9 @@ export function AchievementsPage() {
               <div>
                 <div className="font-semibold">{a.title}</div>
                 <div className="text-sm text-slate-500">{a.description}</div>
+                <div className="text-sm font-medium">
+                  {a.unlocked ? 'Получено' : 'Не получено'}
+                </div>
               </div>
             </div>
           </Card>
