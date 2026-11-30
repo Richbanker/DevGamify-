@@ -19,7 +19,12 @@ const ru: Dict = {
 }
 
 export function t(key: keyof typeof en) {
-  const lang = (localStorage.getItem('lang') as 'en' | 'ru') || 'en'
+  let lang: string | null = null
+  try {
+    lang = localStorage.getItem('lang')
+  } catch {
+    // Storage can be unavailable in restricted browser contexts.
+  }
   const dict = lang === 'ru' ? ru : en
   return dict[key]
 }
