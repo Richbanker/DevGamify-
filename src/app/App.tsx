@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import { AppLayout } from './layout/AppLayout'
 import { DashboardPage } from '../pages/dashboard/DashboardPage'
 import { QuestsPage } from '../pages/quests/QuestsPage'
@@ -23,6 +23,21 @@ export function App() {
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route
+            path="*"
+            element={
+              <section className="space-y-3">
+                <h1 className="text-xl font-semibold">Страница не найдена</h1>
+                <p>Проверьте адрес или вернитесь к обзору.</p>
+                <Link
+                  to="/"
+                  className="inline-block text-indigo-600 underline dark:text-indigo-400"
+                >
+                  На главную
+                </Link>
+              </section>
+            }
+          />
         </Route>
       </Routes>
     </BrowserRouter>
