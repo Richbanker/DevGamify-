@@ -7,7 +7,7 @@ export const questSchema = z.object({
   type: z.enum(['daily', 'weekly', 'custom']),
   category: z.string().min(1),
   difficulty: z.enum(['easy', 'normal', 'hard']),
-  rewardXp: z.number().int().min(1),
+  rewardXp: z.number().int().safe().min(1),
   status: z.enum(['Planned', 'In-Progress', 'Done', 'Skipped']),
   createdAt: z.string(),
   completedAt: z.string().optional(),
