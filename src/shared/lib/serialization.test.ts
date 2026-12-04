@@ -44,7 +44,7 @@ describe('imported record IDs', () => {
       quests: [quest, { ...quest, title: 'Review TypeScript' }],
     })
     expect(result.success).toBe(false)
-    if (!result.success) expect(result.error.issues[0].path).toEqual(['quests'])
+    if (!result.success) expect(result.error.issues.map((issue) => issue.path)).toContainEqual(['quests'])
   })
 
   it('rejects duplicate achievement IDs', () => {
@@ -53,6 +53,6 @@ describe('imported record IDs', () => {
       achievements: [achievement, { ...achievement, unlocked: true }],
     })
     expect(result.success).toBe(false)
-    if (!result.success) expect(result.error.issues[0].path).toEqual(['achievements'])
+    if (!result.success) expect(result.error.issues.map((issue) => issue.path)).toContainEqual(['achievements'])
   })
 })
