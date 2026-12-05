@@ -36,4 +36,18 @@ describe('level and xp', () => {
     expect(questSchema.shape.rewardXp.safeParse(amount).success).toBe(false)
     expect(addXp(user, amount)).toBe(user)
   })
+  it('levels up at the exact threshold without leaving XP behind', () => {
+    const user = { ...createDefaultUser(), xp: 199 }
+    expect(addXp(user, 1)).toMatchObject({ level: 2, xp: 0, nextLevelXp: 350 })
+  })
+
+  it('carries the remainder after crossing multiple thresholds', () => {
+    const user = createDefaultUser()
+    expect(addXp(user, 557)).toMatchObject({ level: 3, xp: 7, nextLevelXp: 500 })
+  })
+
+  it.each([-1, 0.5, NaN, Infinity])('rejects invalid reward %s without changing the user', (amount) => {
+    const user = createDefaultUser()
+    expect(addXp(user, amount)).toBe(user)
+  })
 })
