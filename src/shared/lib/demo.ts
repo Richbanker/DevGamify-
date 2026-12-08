@@ -5,10 +5,11 @@ const titles = ['Refactor', 'Kata', 'Doc update', 'UI polish', 'Fix bug', 'Read 
 
 export function generateDemoQuests(): Quest[] {
   const res: Quest[] = []
-  const now = Date.now()
+  const now = new Date()
   for (let i = 0; i < 120; i++) {
     const dayOffset = Math.floor(Math.random() * 60)
-    const date = new Date(now - dayOffset * 24 * 60 * 60 * 1000)
+    const date = new Date(now)
+    date.setDate(now.getDate() - dayOffset)
     const type = (['daily', 'weekly', 'custom'] as const)[Math.floor(Math.random() * 3)] as
       | 'daily'
       | 'weekly'
