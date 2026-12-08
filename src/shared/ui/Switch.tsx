@@ -9,6 +9,7 @@ type Props = {
 export function Switch({ checked, onChange, label }: Props) {
   return (
     <button
+      type="button"
       role="switch"
       aria-checked={checked}
       aria-label={label}
