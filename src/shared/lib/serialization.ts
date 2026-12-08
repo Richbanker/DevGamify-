@@ -6,8 +6,14 @@ import { statsSchema } from '../../features/stats/model/types'
 
 export const appDataSchema = z.object({
   user: userSchema,
-  quests: z.array(questSchema),
-  achievements: z.array(achievementSchema),
+  quests: z.array(questSchema).refine(
+    (quests) => new Set(quests.map((quest) => quest.id)).size === quests.length,
+    { message: 'Quest IDs must be unique' }
+  ),
+  achievements: z.array(achievementSchema).refine(
+    (achievements) => new Set(achievements.map((achievement) => achievement.id)).size === achievements.length,
+    { message: 'Achievement IDs must be unique' }
+  ),
   stats: statsSchema,
 })
 
