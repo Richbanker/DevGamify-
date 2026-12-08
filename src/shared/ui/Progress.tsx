@@ -1,8 +1,9 @@
 type Props = { value: number; max: number }
 
 export function Progress({ value, max }: Props) {
-  const safeMax = Number.isFinite(max) && max > 0 ? max : 1
-  const safeValue = Number.isFinite(value) ? Math.max(0, Math.min(safeMax, value)) : 0
+  const validMax = Number.isFinite(max) && max > 0
+  const safeMax = validMax ? max : 1
+  const safeValue = validMax && Number.isFinite(value) ? Math.max(0, Math.min(safeMax, value)) : 0
   const pct = Math.round((safeValue / safeMax) * 100)
   return (
     <div
