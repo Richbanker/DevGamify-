@@ -8,7 +8,9 @@ export function ThemeSwitch() {
     } catch {
       // The browser may block storage.
     }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
+    return typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches
   })
 
   useEffect(() => {
@@ -22,7 +24,9 @@ export function ThemeSwitch() {
 
   return (
     <button
+      type="button"
       aria-label="Toggle theme"
+      aria-pressed={dark}
       onClick={() => setDark((v) => !v)}
       className="rounded-xl border border-slate-200 px-3 py-1.5 text-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-800 dark:hover:bg-slate-900"
     >
