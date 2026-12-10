@@ -28,8 +28,8 @@ export function Dialog({ open, onClose, title, children }: Props) {
       aria-labelledby={title ? titleId : undefined}
       aria-label={title ? undefined : 'Диалог'}
     >
-      <button className="absolute inset-0 bg-black/50" aria-label="Close" onClick={onClose} />
-      <div className="relative w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-slate-950">
+      <button type="button" className="absolute inset-0 bg-black/50" aria-label="Закрыть диалог" onClick={onClose} />
+      <div className="relative max-h-full w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-slate-950">
         {title && <h2 id={titleId} className="mb-3 text-lg font-semibold">{title}</h2>}
         {children}
       </div>
