@@ -62,13 +62,13 @@ export function QuestsPage() {
                 <td className="px-4 py-2">{q.status}</td>
                 <td className="px-4 py-2 text-right">
                   <div className="flex justify-end gap-2">
-                    <Button variant="secondary" onClick={() => store.start(q.id)}>
+                    <Button variant="secondary" disabled={q.status === 'Done'} onClick={() => store.start(q.id)}>
                       Start
                     </Button>
-                    <Button variant="secondary" onClick={() => store.complete(q.id)}>
+                    <Button variant="secondary" disabled={q.status === 'Done'} onClick={() => store.complete(q.id)}>
                       Done
                     </Button>
-                    <Button variant="secondary" onClick={() => store.skip(q.id)}>
+                    <Button variant="secondary" disabled={q.status === 'Done'} onClick={() => store.skip(q.id)}>
                       Skip
                     </Button>
                     <Button variant="secondary" onClick={() => store.remove(q.id)}>
