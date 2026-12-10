@@ -18,6 +18,16 @@ function q(over: Partial<Quest>): Quest {
 }
 
 describe('stats', () => {
+  it('counts categories that match Object prototype property names', () => {
+    const categories = ['constructor', '__proto__', 'toString', 'constructor']
+    const { categoryTotals } = computeStats(categories.map((category) => q({ category })), new Date())
+    expect(Object.entries(categoryTotals)).toEqual([
+      ['constructor', 2],
+      ['__proto__', 1],
+      ['toString', 1],
+    ])
+  })
+
   it('computes streak and monthly xp', () => {
     const today = new Date('2025-09-24T00:00:00.000Z')
     const quests: Quest[] = [
