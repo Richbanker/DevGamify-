@@ -5,6 +5,7 @@ type Map = { [combo: string]: (e: KeyboardEvent) => void }
 export function useHotkeys(map: Map) {
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
+      if (e.isComposing || e.keyCode === 229 || e.defaultPrevented) return
       const parts = [
         e.ctrlKey || e.metaKey ? 'mod' : '',
         e.shiftKey ? 'shift' : '',
