@@ -5,7 +5,6 @@ import { LanguageSwitch } from '../../shared/ui/LanguageSwitch'
 import { t } from '../../shared/lib/i18n'
 import { useHotkeys } from '../../shared/hooks/useHotkeys'
 import { useQuestStore } from '../../features/quests/store'
-import { useUserStore } from '../../features/user/store'
 import { CommandPalette } from '../../shared/ui/CommandPalette'
 
 export function AppLayout() {
@@ -13,7 +12,6 @@ export function AppLayout() {
   useEffect(() => setMounted(true), [])
 
   const quest = useQuestStore()
-  const user = useUserStore()
   const [cmdOpen, setCmdOpen] = useState(false)
   useHotkeys({
     'mod+j': () => {
@@ -25,11 +23,10 @@ export function AppLayout() {
         category: 'general',
         difficulty: 'easy',
         rewardXp: 20,
-        status: 'Done',
+        status: 'Planned',
         createdAt: new Date().toISOString(),
-        completedAt: new Date().toISOString(),
       })
-      user.grantXp(20)
+      quest.complete(id)
     },
     'mod+k': () => setCmdOpen(true),
     escape: () => {
