@@ -13,6 +13,12 @@ describe('toCsv', () => {
     expect(toCsv([{ text: 'line1\nline2' }])).toBe('text\n"line1\nline2"')
   })
 
+  it('quotes standalone carriage returns and CRLF in headers and values', () => {
+    expect(toCsv([{ 'first\rname': 'line1\rline2', note: 'line1\r\nline2' }])).toBe(
+      '"first\rname",note\n"line1\rline2","line1\r\nline2"'
+    )
+  })
+
   it('keeps header order and preserves zero and false', () => {
     expect(toCsv([{ a: 0, b: null }, { b: false, a: 1 }, { a: 2 }])).toBe(
       'a,b\n0,\n1,false\n2,'
