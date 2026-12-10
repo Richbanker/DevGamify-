@@ -48,7 +48,7 @@ export function SettingsPage() {
         </Card>
 
         <Card>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               onClick={() => {
                 const data = {
@@ -68,12 +68,12 @@ export function SettingsPage() {
             >
               Экспорт JSON
             </Button>
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm transition hover:bg-slate-50 focus-within:ring-2 focus-within:ring-indigo-500 dark:border-slate-800 dark:hover:bg-slate-900">
               Импорт JSON
               <input
                 type="file"
                 accept="application/json"
-                className="hidden"
+                className="sr-only"
                 onChange={async (e) => {
                   const file = e.target.files?.[0]
                   if (!file) return
