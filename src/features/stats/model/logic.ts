@@ -31,8 +31,9 @@ export function computeStats(quests: Quest[], today: Date): Stats {
     })
     .reduce((s, q) => s + q.rewardXp, 0)
 
-  const categoryTotals: Record<string, number> = {}
-  for (const q of done) categoryTotals[q.category] = (categoryTotals[q.category] || 0) + 1
+  const counts = new Map<string, number>()
+  for (const q of done) counts.set(q.category, (counts.get(q.category) ?? 0) + 1)
+  const categoryTotals = Object.fromEntries(counts)
 
   return { streakDays: streak, weeklyDoneCount: weeklyDone, monthlyXp, categoryTotals }
 }

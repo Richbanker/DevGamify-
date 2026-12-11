@@ -27,6 +27,12 @@ function done(date: string, category = 'react'): Quest {
 }
 
 describe('achievements', () => {
+  it('unlocks focused for a category named constructor', () => {
+    const quests = Array.from({ length: 10 }, () => done('2025-09-24', 'constructor'))
+    const result = evaluateAchievements(baseAch, quests, new Date('2025-09-24'))
+    expect(result.find((a) => a.id === 'focused')?.unlocked).toBe(true)
+  })
+
   it('ignores invalid completion dates when counting distinct days', () => {
     const quests = [done('2025-09-24'), done('2025-09-23'), done('invalid')]
     const res = evaluateAchievements(baseAch, quests, new Date('2025-09-24'))

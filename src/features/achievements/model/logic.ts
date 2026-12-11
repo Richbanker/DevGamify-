@@ -41,9 +41,9 @@ export function evaluateAchievements(achievements: Achievement[], quests: Quest[
   })
   if (monthly.length >= 20) unlock('marathon')
 
-  const byCat: Record<string, number> = {}
-  for (const q of done) byCat[q.category] = (byCat[q.category] || 0) + 1
-  if (Object.values(byCat).some((n) => n >= 10)) unlock('focused')
+  const byCat = new Map<string, number>()
+  for (const q of done) byCat.set(q.category, (byCat.get(q.category) ?? 0) + 1)
+  if (Array.from(byCat.values()).some((n) => n >= 10)) unlock('focused')
 
   return result
 }
