@@ -23,17 +23,18 @@ export function HistoryPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl font-semibold">История</h1>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <select
+            aria-label="Период истории"
             value={range}
             onChange={(e) => setRange(e.target.value as '7' | '30' | '90')}
             className="rounded-xl border border-slate-200 bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-800"
           >
-            <option value="7">7</option>
-            <option value="30">30</option>
-            <option value="90">90</option>
+            <option value="7">7 дней</option>
+            <option value="30">30 дней</option>
+            <option value="90">90 дней</option>
           </select>
           <button
             className="rounded-xl border border-slate-200 px-3 py-2 text-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-800 dark:hover:bg-slate-900"
@@ -51,7 +52,7 @@ export function HistoryPage() {
           </button>
         </div>
       </div>
-      <Card className="p-0">
+      <Card className="overflow-x-auto p-0">
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-slate-500">
