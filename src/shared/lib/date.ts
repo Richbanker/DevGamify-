@@ -17,9 +17,9 @@ export function addDays(date: Date, days: number) {
 }
 
 export function formatISODate(date: Date) {
-  const local = startOfDay(date)
-  const offset = local.getTimezoneOffset() * 60_000
-  return new Date(local.getTime() - offset).toISOString()
+  const utc = new Date(0)
+  utc.setUTCFullYear(date.getFullYear(), date.getMonth(), date.getDate())
+  return utc.toISOString()
 }
 
 export function rangeDays(from: Date, to: Date) {
@@ -29,7 +29,7 @@ export function rangeDays(from: Date, to: Date) {
   if (d > end) return res
   while (d <= end) {
     res.push(new Date(d))
-    d = addDays(d, 1)
+    d = startOfDay(addDays(d, 1))
   }
   return res
 }
