@@ -29,6 +29,7 @@ export function CommandPalette({ open, onClose }: Props) {
         onChange={(e) => setQ(e.target.value)}
         className="mb-3 w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-800"
       />
+      <p className="sr-only" role="status">{items.length ? `Показано квестов: ${items.length}` : 'Ничего не найдено'}</p>
       <ul className="max-h-64 space-y-1 overflow-auto">
         {items.map((i) => (
           <li key={i.id} className="rounded-lg p-2 hover:bg-slate-100 dark:hover:bg-slate-900">
