@@ -39,63 +39,24 @@ export function AppLayout() {
   })
 
   return (
-    <div className="min-h-full bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-          <nav className="flex flex-wrap items-center gap-4 text-sm">
-            <NavLink
-              to="/"
-              className={({ isActive }) =>
-                isActive ? 'font-semibold' : 'opacity-80 hover:opacity-100 transition'
-              }
-            >
-              {t('dashboard')}
-            </NavLink>
-            <NavLink
-              to="/quests"
-              className={({ isActive }) =>
-                isActive ? 'font-semibold' : 'opacity-80 hover:opacity-100 transition'
-              }
-            >
-              {t('quests')}
-            </NavLink>
-            <NavLink
-              to="/achievements"
-              className={({ isActive }) =>
-                isActive ? 'font-semibold' : 'opacity-80 hover:opacity-100 transition'
-              }
-            >
-              {t('achievements')}
-            </NavLink>
-            <NavLink
-              to="/history"
-              className={({ isActive }) =>
-                isActive ? 'font-semibold' : 'opacity-80 hover:opacity-100 transition'
-              }
-            >
-              {t('history')}
-            </NavLink>
-            <NavLink
-              to="/settings"
-              className={({ isActive }) =>
-                isActive ? 'font-semibold' : 'opacity-80 hover:opacity-100 transition'
-              }
-            >
-              {t('settings')}
-            </NavLink>
-            <NavLink
-              to="/about"
-              className={({ isActive }) =>
-                isActive ? 'font-semibold' : 'opacity-80 hover:opacity-100 transition'
-              }
-            >
-              {t('about')}
-            </NavLink>
-          </nav>
-          <div className="flex shrink-0 items-center gap-2">
-            {mounted && <LanguageSwitch />}
-            {mounted && <ThemeSwitch />}
+    <div className="dg-shell min-h-full">
+      <header className="dg-header">
+        <div className="mx-auto max-w-6xl px-4 py-3">
+          <div className="dg-header-row">
+            <NavLink to="/" className="dg-brand">DevGamify</NavLink>
+            <div className="flex shrink-0 items-center gap-2">
+              {mounted && <LanguageSwitch />}
+              {mounted && <ThemeSwitch />}
+            </div>
           </div>
+          <nav className="dg-menu" aria-label="DevGamify">
+            <NavLink to="/" end>{t('dashboard')}</NavLink>
+            <NavLink to="/quests">{t('quests')}</NavLink>
+            <NavLink to="/achievements">{t('achievements')}</NavLink>
+            <NavLink to="/history">{t('history')}</NavLink>
+            <NavLink to="/settings">{t('settings')}</NavLink>
+            <NavLink to="/about">{t('about')}</NavLink>
+          </nav>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-6">

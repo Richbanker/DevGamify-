@@ -28,8 +28,14 @@ export function DashboardPage() {
   }, [questStore.quests])
 
   return (
-    <div className="grid gap-6 md:grid-cols-2">
-      <Card>
+    <div className="dg-dashboard grid gap-5 md:grid-cols-2">
+      <section className="dg-intro md:col-span-2" aria-labelledby="dashboard-title">
+        <p>Панель прогресса</p>
+        <h1 id="dashboard-title">Твой следующий уровень</h1>
+        <p>Следи за активностью и добавляй квесты на день или неделю.</p>
+      </section>
+
+      <Card className="dg-metric">
         <div className="flex items-center justify-between">
           <div>
             <div className="text-sm text-slate-500">Уровень</div>
@@ -48,28 +54,29 @@ export function DashboardPage() {
         <div className="mt-3 text-sm text-slate-500">Стрик: {statsStore.stats.streakDays} дней</div>
       </Card>
 
-      <Card>
+      <Card className="dg-metric">
         <div className="text-sm text-slate-500">За неделю</div>
         <div className="text-2xl font-semibold">{statsStore.stats.weeklyDoneCount} квестов</div>
         <div className="mt-2 text-sm text-slate-500">XP за месяц: {statsStore.stats.monthlyXp}</div>
       </Card>
 
       <Card className="md:col-span-2">
-        <div className="mb-2 text-sm text-slate-500">Активность за 30 дней</div>
+        <h2 className="mb-2 text-base font-semibold">Активность за 30 дней</h2>
         <div className="h-60">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data} margin={{ left: 8, right: 8, top: 8, bottom: 8 }}>
               <XAxis dataKey="day" hide />
               <YAxis hide />
               <Tooltip />
-              <Line type="monotone" dataKey="xp" stroke="#4f46e5" strokeWidth={2} dot={false} />
+              <Line type="monotone" dataKey="xp" stroke="var(--dg-chart)" strokeWidth={3} dot={false} />
             </LineChart>
           </ResponsiveContainer>
         </div>
       </Card>
 
       <Card className="md:col-span-2">
-        <div className="flex flex-wrap items-center gap-2">
+        <h2 className="mb-3 text-base font-semibold">Быстро добавить квест</h2>
+        <div className="dg-actions flex flex-wrap items-center gap-2">
           <Button
             onClick={() => {
               const id = Math.random().toString(36).slice(2)
