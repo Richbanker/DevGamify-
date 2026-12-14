@@ -5,7 +5,7 @@ export function Avatar({ seed, size = 40 }: Props) {
     seed
       .trim()
       .split(/\s+/)
-      .map((s) => s[0]?.toUpperCase() || '')
+      .map((s) => Array.from(s)[0]?.toUpperCase() || '')
       .slice(0, 2)
       .join('') || 'U'
   const bg = `hsl(${(seed.length * 47) % 360} 70% 45%)`
