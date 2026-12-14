@@ -43,3 +43,57 @@ select option {
   background-color: rgb(15 23 42); /* slate-900 */
   color: rgb(241 245 249); /* slate-100 */
 }
+
+.dg-shell {
+  --dg-paper: #fff9e9;
+  --dg-card: #fffdf6;
+  --dg-ink: #211f23;
+  --dg-soft: #55505d;
+  --dg-line: #372c42;
+  --dg-hero: #ffda7a;
+  --dg-lavender: #eee2ff;
+  --dg-chart: #5634b3;
+  color: var(--dg-ink);
+  background: var(--dg-paper);
+  color-scheme: light;
+}
+.dark .dg-shell {
+  --dg-paper: #171324;
+  --dg-card: #241e35;
+  --dg-ink: #f7efff;
+  --dg-soft: #d3c7e4;
+  --dg-line: #ab9bc9;
+  --dg-hero: #48345f;
+  --dg-lavender: #322647;
+  --dg-chart: #d6b3ff;
+  color-scheme: dark;
+}
+.dg-header { background: var(--dg-card); border-bottom: 2px solid var(--dg-line); }
+.dg-header-row, .dg-menu { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.dg-header-row { justify-content: space-between; margin-block-end: .6rem; }
+.dg-brand {
+  font: 850 1.15rem/1.35 ui-monospace, monospace;
+  letter-spacing: -.06em;
+  padding: .3rem .6rem;
+  color: var(--dg-ink);
+  background: var(--dg-hero);
+  border: 2px solid var(--dg-line);
+  box-shadow: 2px 2px 0 var(--dg-line);
+}
+.dg-menu a { font-size: .875rem; padding: .52rem .68rem; border: 1px solid transparent; }
+.dg-menu a:hover { border-color: var(--dg-line); }
+.dg-menu a[aria-current="page"] { border-color: var(--dg-line); background: var(--dg-lavender); font-weight: 750; }
+.dg-brand:focus-visible, .dg-menu a:focus-visible { outline: 2px solid var(--dg-chart); outline-offset: 3px; }
+.dg-card, .dg-intro { min-width: 0; border: 2px solid var(--dg-line); border-radius: .45rem; box-shadow: 3px 3px 0 var(--dg-line); }
+.dg-card { background: var(--dg-card); }
+.dg-intro { background: var(--dg-hero); padding: clamp(1rem, 3.5vw, 2.4rem); }
+.dg-intro p:first-child { font: 800 .75rem/1.35 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+.dg-intro h1 { font-size: clamp(1.7rem, 5vw, 3.7rem); font-weight: 850; line-height: 1.04; letter-spacing: -.045em; margin: .55rem 0; }
+.dg-intro p:last-child { color: var(--dg-soft); max-width: 47ch; }
+.dg-metric:nth-child(3) { background: var(--dg-lavender); }
+.dg-dashboard .text-slate-500 { color: var(--dg-soft); }
+.dg-dashboard .recharts-default-tooltip { color: #211f23; }
+.dg-actions button { min-height: 2.75rem; border-radius: .25rem; }
+@media (max-width: 30rem) {
+  .dg-actions button { width: 100%; }
+}
