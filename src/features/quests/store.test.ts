@@ -30,6 +30,20 @@ describe('quest completion rewards', () => {
     expect(useUserStore.getState().user.xp).toBe(20)
   })
 
+  it('does not allow a completed quest to be reopened and rewarded again', () => {
+    const store = useQuestStore.getState()
+    store.add(quest)
+    store.complete(quest.id)
+    const completedAt = useQuestStore.getState().quests[0]?.completedAt
+    store.start(quest.id)
+    store.skip(quest.id)
+    store.plan(quest.id)
+    store.complete(quest.id)
+    expect(useQuestStore.getState().quests[0]?.status).toBe('Done')
+    expect(useQuestStore.getState().quests[0]?.completedAt).toBe(completedAt)
+    expect(useUserStore.getState().user.xp).toBe(20)
+  })
+
   it('does not grant XP for an unknown quest', () => {
     useQuestStore.getState().complete('missing')
     expect(useUserStore.getState().user.xp).toBe(0)
