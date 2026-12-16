@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { useEffect, useId } from 'react'
+import { useEffect, useId, useRef } from 'react'
 
 type Props = {
   open: boolean
@@ -10,6 +10,19 @@ type Props = {
 
 export function Dialog({ open, onClose, title, children }: Props) {
   const titleId = useId()
+  const dialogRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const dialog = dialogRef.current
+    if (!dialog) return
+    const previous = document.activeElement
+    dialog.focus()
+
+    return () => {
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus()
+    }
+  }, [open])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -23,6 +36,8 @@ export function Dialog({ open, onClose, title, children }: Props) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      ref={dialogRef}
+      tabIndex={-1}
       aria-modal="true"
       role="dialog"
       aria-labelledby={title ? titleId : undefined}

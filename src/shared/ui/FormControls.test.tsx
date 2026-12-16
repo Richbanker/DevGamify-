@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { Button } from './Button'
 import { Switch } from './Switch'
+import { Dialog } from './Dialog'
 
 describe('action controls inside forms', () => {
   it('does not submit a form when an ordinary action button is clicked', () => {
@@ -30,5 +31,27 @@ describe('action controls inside forms', () => {
     fireEvent.click(screen.getByRole('switch', { name: 'Enabled' }))
     expect(onChange).toHaveBeenCalledWith(true)
     expect(onSubmit).not.toHaveBeenCalled()
+  })
+})
+
+
+describe('dialog keyboard focus', () => {
+  it('moves focus into the dialog and restores it when closed', () => {
+    const onClose = vi.fn()
+    const view = (open: boolean) => (
+      <>
+        <button type="button">Open</button>
+        <Dialog open={open} onClose={onClose} title="Edit">
+          <input aria-label="Name" />
+        </Dialog>
+      </>
+    )
+    const { rerender } = render(view(false))
+    const trigger = screen.getByRole('button', { name: 'Open' })
+    trigger.focus()
+    rerender(view(true))
+    expect(document.activeElement).toBe(screen.getByRole('dialog', { name: 'Edit' }))
+    rerender(view(false))
+    expect(document.activeElement).toBe(trigger)
   })
 })
