@@ -1,8 +1,10 @@
-import { describe, expect, it } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
+import { cleanup, render, screen } from '@testing-library/react'
 import { Progress } from './Progress'
 
 describe('Progress bounds', () => {
+  afterEach(cleanup)
+
   it.each([
     { value: 15, max: 10, expectedNow: 10, expectedMax: 10, width: '100%' },
     { value: -1, max: 10, expectedNow: 0, expectedMax: 10, width: '0%' },
