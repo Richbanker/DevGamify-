@@ -36,6 +36,26 @@ describe('action controls inside forms', () => {
 
 
 describe('dialog keyboard focus', () => {
+  it('wraps focus at both ends of a modal and skips disabled controls', () => {
+    render(
+      <Dialog open onClose={vi.fn()} title="Edit">
+        <input aria-label="Name" />
+        <button disabled>Unavailable</button>
+        <button>Save</button>
+      </Dialog>
+    )
+    const dialog = screen.getByRole('dialog', { name: 'Edit' })
+    const first = screen.getByRole('button', { name: 'Закрыть диалог' })
+    const last = screen.getByRole('button', { name: 'Save' })
+
+    fireEvent.keyDown(dialog, { key: 'Tab' })
+    expect(document.activeElement).toBe(first)
+    fireEvent.keyDown(first, { key: 'Tab', shiftKey: true })
+    expect(document.activeElement).toBe(last)
+    fireEvent.keyDown(last, { key: 'Tab' })
+    expect(document.activeElement).toBe(first)
+  })
+
   it('moves focus into the dialog and restores it when closed', () => {
     const onClose = vi.fn()
     const view = (open: boolean) => (
