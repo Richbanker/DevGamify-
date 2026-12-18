@@ -15,7 +15,8 @@ export function useHotkeys(map: Map) {
       const combo = parts.join('+')
       const fn = map[combo]
       if (fn) {
-        if (e.repeat) {
+        // The modal owns keyboard input while it is open.
+        if (e.repeat || document.querySelector('[role="dialog"][aria-modal="true"]')) {
           e.preventDefault()
           return
         }

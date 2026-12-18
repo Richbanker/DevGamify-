@@ -26,11 +26,13 @@ export function Dialog({ open, onClose, title, children }: Props) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return
       if (e.key === 'Escape') {
+        e.preventDefault()
         onClose()
         return
       }
-      if (e.key !== 'Tab' || e.defaultPrevented) return
+      if (e.key !== 'Tab') return
 
       const dialog = dialogRef.current
       if (!dialog) return
