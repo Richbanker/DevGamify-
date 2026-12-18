@@ -1,8 +1,10 @@
-import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { Button } from './Button'
 import { Switch } from './Switch'
 import { Dialog } from './Dialog'
+
+afterEach(cleanup)
 
 describe('action controls inside forms', () => {
   it('does not submit a form when an ordinary action button is clicked', () => {
