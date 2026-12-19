@@ -8,7 +8,8 @@ export function Avatar({ seed, size = 40 }: Props) {
       .map((s) => Array.from(s)[0]?.toUpperCase() || '')
       .slice(0, 2)
       .join('') || 'U'
-  const bg = `hsl(${(seed.length * 47) % 360} 70% 45%)`
+  // Keep white initials above 4.5:1 contrast for every generated hue.
+  const bg = `hsl(${(seed.length * 47) % 360} 70% 27%)`
   return (
     <div
       aria-label={seed}
