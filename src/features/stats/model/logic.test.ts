@@ -51,5 +51,16 @@ describe('stats', () => {
     expect(stats.weeklyDoneCount).toBe(1)
     expect(stats.monthlyXp).toBe(20)
   })
-
+  it('counts distinct consecutive local dates and stops at a gap', () => {
+    const today = new Date(2025, 9, 27, 12)
+    const quests = [
+      q({ completedAt: new Date(2025, 9, 27, 9).toISOString() }),
+      q({ completedAt: new Date(2025, 9, 27, 18).toISOString() }),
+      q({ completedAt: new Date(2025, 9, 26, 12).toISOString() }),
+      q({ completedAt: new Date(2025, 9, 24, 12).toISOString() }),
+      q({ completedAt: 'invalid' }),
+      q({ completedAt: new Date(2025, 9, 28, 12).toISOString() }),
+    ]
+    expect(computeStats(quests, today).streakDays).toBe(2)
+  })
 })
