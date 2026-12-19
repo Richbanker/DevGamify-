@@ -1,16 +1,26 @@
 import type { Quest } from '../../quests/model/types'
 import type { Stats } from './types'
-import { addDays, isSameDay, startOfDay } from '../../../shared/lib/date'
+import { addDays, startOfDay } from '../../../shared/lib/date'
+
+function dayKey(date: Date) {
+  return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`
+}
 
 export function computeStats(quests: Quest[], today: Date): Stats {
   const done = quests.filter((q) => q.status === 'Done')
   const sod = startOfDay(today)
 
+  const completedDays = new Set<string>()
+  for (const q of done) {
+    const date = new Date(q.completedAt || q.createdAt)
+    if (Number.isFinite(date.getTime())) completedDays.add(dayKey(date))
+  }
+
   let streak = 0
   let cursor = sod
   // walk backwards until a day without done quest
   for (;;) {
-    const has = done.some((q) => isSameDay(new Date(q.completedAt || q.createdAt), cursor))
+    const has = completedDays.has(dayKey(cursor))
     if (!has) break
     streak += 1
     cursor = addDays(cursor, -1)
