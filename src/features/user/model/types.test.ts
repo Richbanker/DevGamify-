@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { questSchema } from '../../quests/model/types'
-import { addXp, needXp, createDefaultUser } from './types'
+import { addXp, needXp, createDefaultUser, userSchema } from './types'
 
 describe('level and xp', () => {
   it('needXp follows formula', () => {
@@ -49,5 +49,13 @@ describe('level and xp', () => {
   it.each([-1, 0.5, NaN, Infinity])('rejects invalid reward %s without changing the user', (amount) => {
     const user = createDefaultUser()
     expect(addXp(user, amount)).toBe(user)
+  })
+})
+
+describe('imported user numeric fields', () => {
+  it.each(['level', 'xp', 'nextLevelXp'] as const)('rejects unsafe integer in %s', (field) => {
+    const user = createDefaultUser()
+    expect(userSchema.safeParse({ ...user, [field]: Number.MAX_SAFE_INTEGER + 1 }).success).toBe(false)
+    expect(userSchema.safeParse(user).success).toBe(true)
   })
 })
