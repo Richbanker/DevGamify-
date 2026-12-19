@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useUserStore } from '../../features/user/store'
 import { Avatar } from '../../shared/ui/Avatar'
 import { Input } from '../../shared/ui/Input'
@@ -12,6 +12,9 @@ import { generateDemoQuests } from '../../shared/lib/demo'
 
 export function SettingsPage() {
   const [importError, setImportError] = useState('')
+  const importId = useRef(0)
+
+  useEffect(() => () => { importId.current += 1 }, [])
   const userStore = useUserStore()
   const achStore = useAchievementStore()
   const questStore = useQuestStore()
@@ -77,6 +80,7 @@ export function SettingsPage() {
                 onChange={async (e) => {
                   const file = e.target.files?.[0]
                   if (!file) return
+                  const currentImport = ++importId.current
                   e.target.value = ''
                   setImportError('')
                   let data
@@ -84,9 +88,11 @@ export function SettingsPage() {
                     const text = await file.text()
                     data = appDataSchema.parse(JSON.parse(text))
                   } catch {
+                    if (currentImport !== importId.current) return
                     setImportError('Не удалось импортировать файл: неверный формат JSON или структура данных.')
                     return
                   }
+                  if (currentImport !== importId.current) return
                   userStore.reset()
                   achStore.reset()
                   statsStore.reset()
@@ -101,6 +107,8 @@ export function SettingsPage() {
               variant="secondary"
               onClick={() => {
                 if (!confirm('Сбросить прогресс?')) return
+                importId.current += 1
+                setImportError('')
                 userStore.reset()
                 achStore.reset()
                 statsStore.reset()
@@ -111,6 +119,8 @@ export function SettingsPage() {
             </Button>
             <Button
               onClick={() => {
+                importId.current += 1
+                setImportError('')
                 useQuestStore.setState({ quests: generateDemoQuests() })
                 statsStore.recalc()
                 achStore.recalc()
