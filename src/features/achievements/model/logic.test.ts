@@ -48,3 +48,15 @@ describe('achievements', () => {
     expect(ids).toContain('consistency-1')
   })
 })
+
+it('does not unlock calendar achievements from future days', () => {
+  const today = new Date(2025, 8, 24, 12)
+  const current = new Date(2025, 8, 24, 9).toISOString()
+  const tomorrow = new Date(2025, 8, 25, 9).toISOString()
+  const later = new Date(2025, 8, 26, 9).toISOString()
+  const quests = [...Array.from({ length: 19 }, () => done(current)), done(tomorrow), done(later)]
+  const result = evaluateAchievements(baseAch, quests, today)
+  expect(result.find((a) => a.id === 'first-steps')?.unlocked).toBe(true)
+  expect(result.find((a) => a.id === 'consistency-1')?.unlocked).toBe(false)
+  expect(result.find((a) => a.id === 'marathon')?.unlocked).toBe(false)
+})

@@ -23,10 +23,11 @@ export function evaluateAchievements(achievements: Achievement[], quests: Quest[
 
   if (done.length >= 1) unlock('first-steps')
 
+  const nextDay = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1)
   const daysWithDone = new Set(
     done
       .map((q) => new Date(q.completedAt || q.createdAt))
-      .filter((d) => Number.isFinite(d.getTime()))
+      .filter((d) => Number.isFinite(d.getTime()) && d < nextDay)
       .map((d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).toISOString())
   )
   if (daysWithDone.size >= 3) unlock('consistency-1')
@@ -37,7 +38,7 @@ export function evaluateAchievements(achievements: Achievement[], quests: Quest[
   const year = today.getFullYear()
   const monthly = done.filter((q) => {
     const d = new Date(q.completedAt || q.createdAt)
-    return d.getMonth() === month && d.getFullYear() === year
+    return d.getMonth() === month && d.getFullYear() === year && d < nextDay
   })
   if (monthly.length >= 20) unlock('marathon')
 
