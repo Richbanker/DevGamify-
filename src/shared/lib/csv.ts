@@ -18,6 +18,12 @@ export function downloadCsv(filename: string, csv: string) {
   const a = document.createElement('a')
   a.href = url
   a.download = filename
-  a.click()
-  URL.revokeObjectURL(url)
+  try {
+    document.body.appendChild(a)
+    a.click()
+  } finally {
+    a.remove()
+    // Allow the browser to consume the URL before releasing it.
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
 }
