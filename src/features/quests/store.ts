@@ -52,15 +52,15 @@ export const useQuestStore = create<QuestStore>()(
       },
       start: (id) =>
         set((s) => ({
-          quests: s.quests.map((x) => (x.id === id ? { ...x, status: 'In-Progress' } : x)),
+          quests: s.quests.map((x) => (x.id === id && x.status !== 'Done' ? { ...x, status: 'In-Progress' } : x)),
         })),
       skip: (id) =>
         set((s) => ({
-          quests: s.quests.map((x) => (x.id === id ? { ...x, status: 'Skipped' } : x)),
+          quests: s.quests.map((x) => (x.id === id && x.status !== 'Done' ? { ...x, status: 'Skipped' } : x)),
         })),
       plan: (id) =>
         set((s) => ({
-          quests: s.quests.map((x) => (x.id === id ? { ...x, status: 'Planned' } : x)),
+          quests: s.quests.map((x) => (x.id === id && x.status !== 'Done' ? { ...x, status: 'Planned' } : x)),
         })),
     }),
     { name: 'questStore' }
