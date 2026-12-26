@@ -11,6 +11,21 @@ describe('calendar date helpers', () => {
     ])
   })
 
+  // This transition skips local midnight in America/Sao_Paulo.
+  // Run with TZ=America/Sao_Paulo to reproduce the original failure.
+  it('includes the last day after a midnight DST transition', () => {
+    const dates = rangeDays(new Date(2018, 10, 3), new Date(2018, 10, 5))
+    expect(dates).toEqual([
+      new Date(2018, 10, 3),
+      new Date(2018, 10, 4),
+      new Date(2018, 10, 5),
+    ])
+  })
+
+  it('represents the calendar day as UTC midnight even if local midnight is skipped', () => {
+    expect(formatISODate(new Date(2018, 10, 4, 12))).toBe('2018-11-04T00:00:00.000Z')
+  })
+
   it('returns no dates for a reversed range', () => {
     expect(rangeDays(new Date(2024, 2, 1), new Date(2024, 1, 29))).toEqual([])
   })
