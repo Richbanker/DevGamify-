@@ -100,8 +100,11 @@ export function QuestForm({ initial, onSubmit }: Props) {
             {...form.register('difficulty')}
             onChange={(e) => {
               const value = e.target.value as Quest['difficulty']
-              form.setValue('difficulty', value)
-              form.setValue('rewardXp', defaultXpByDifficulty(value))
+              form.setValue('difficulty', value, { shouldDirty: true })
+              form.setValue('rewardXp', defaultXpByDifficulty(value), {
+                shouldDirty: true,
+                shouldValidate: true,
+              })
             }}
           >
             <option value="easy">Easy</option>
