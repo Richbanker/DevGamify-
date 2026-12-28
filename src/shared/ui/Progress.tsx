@@ -14,7 +14,7 @@ export function Progress({ value, max }: Props) {
       aria-valuenow={safeValue}
       className="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800"
     >
-      <div className="h-2 rounded-full bg-indigo-600 transition-all" style={{ width: `${pct}%` }} />
+      <div className="h-2 rounded-full bg-indigo-600 transition-all motion-reduce:transition-none" style={{ width: `${pct}%` }} />
     </div>
   )
 }
